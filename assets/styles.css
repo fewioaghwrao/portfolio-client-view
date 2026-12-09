@@ -606,3 +606,49 @@ gap: 2px;
 .studio-book-page .works--detail .work__text { color: var(--muted); margin: 6px 0 0; }
 #works .work[href="studiobook/"] img { object-position: center top; }
 @media (max-width: 639px) { .studio-book-page .works--detail .studio-screenshot img { height: 230px; } }
+
+
+/* Top-level Works: four independent business systems; captions never cover screenshots. */
+#works .works--portfolio .work {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #fff;
+  color: var(--ink);
+}
+#works .works--portfolio .work img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  transition: none;
+}
+#works .works--portfolio .work:hover img { transform: none; }
+#works .works--portfolio .work:hover { box-shadow: 0 10px 24px rgba(13,71,161,.12); }
+#works .works--portfolio .work:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+#works .works--portfolio .work__meta {
+  position: static;
+  background: none;
+  color: var(--ink);
+  border-radius: 0;
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+#works .works--portfolio .work__tag { color: var(--muted); opacity: 1; }
+#works .works--portfolio .work__title { font-size: 17px; line-height: 1.5; }
+#works .works--portfolio .work__text { margin: 8px 0 0; color: var(--muted); }
+
+/* Facility Inspection Web: unmodified screenshots and technical summary. */
+.facility-web-page .facility-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.facility-web-page .facility-screens .work { margin: 0; min-width: 0; }
+.facility-web-page .facility-screens img { border: 1px solid var(--line); border-radius: 8px; }
+.facility-web-page .facility-screens .work:hover img { transform: none; }
+.facility-web-page .facility-screens .work__text { color: var(--muted); margin: 6px 0 0; }
+.facility-web-page .hero__image { margin: 0; min-width: 0; }
+.facility-web-page .facility-tech { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.facility-web-page .facility-tech .card { min-width: 0; }
+@media (max-width: 680px) {
+  #works .works--portfolio,
+  .facility-web-page .facility-screens,
+  .facility-web-page .facility-tech { grid-template-columns: 1fr; }
+}

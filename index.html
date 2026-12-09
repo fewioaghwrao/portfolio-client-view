@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ポートフォリオ</title>
 <meta name="description"
-      content="N.O.のポートフォリオ。C#／.NETによるWeb・デスクトップ業務アプリ開発、ASP.NET Web Formsの実務経験、Next.js・WPF・Avalonia UIの3クライアント対応Invoice、VPS運用・Batch・Access連携などを紹介します。">
+      content="N.O.のポートフォリオ。C#／.NETによる業務システム開発。ASP.NET Web Forms・WPFの実務経験と、ASP.NET Core／Next.jsの請求・入金管理、設備点検、施設予約、FAQ検索AIの個人開発を紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@
 <h2 class="hero__title reveal">
   N.O.<br class="only-sp">
   <span class="hero__subtitle">
-    C# / .NET 業務アプリ開発｜Web・デスクトップ・運用
+    C# / .NET 業務システム開発｜Web API・設計・品質管理・運用
   </span>
 </h2>
 
@@ -69,12 +69,11 @@
   </p>
 
   <p>
-    個人開発では、ASP.NET Core／Next.jsによるWebアプリや
-    WPF／Avalonia UIによるデスクトップアプリを構築しています。
-    Invoiceでは共通APIを3クライアントから利用し、WPFからAvaloniaへの
-    ViewModel再利用・UI移植も検証しました。
-    API・DB設計、認証・認可、CIに加え、
-    Docker／VPS運用、外部起動バッチ、Access連携まで実践しています。
+    個人開発では、ASP.NET Core／Next.jsを主軸に、請求・入金管理、
+    設備点検・保守管理、施設予約、社内FAQ検索AIの4つの業務システムを構築しています。
+    API・DB設計、認証・認可、状態遷移、排他制御、テスト・CI、Docker／VPS運用まで実践しています。
+    Invoiceでは複数クライアント共通API・Batch・Access連携、
+    設備点検ではAvalonia版からWeb版への再設計や承認ワークフローを検証しました。
   </p>
 
   <ul class="hero__summary">
@@ -92,8 +91,8 @@
     </li>
     <li>
       <strong>個人開発：</strong>
-      ASP.NET Core／Next.js／Avalonia UI／
-      Docker／Batch／Access・VBA
+      ASP.NET Core（.NET 10）／Next.js／PostgreSQL／
+      Docker／CI／WPF・Avalonia UI／Batch・Access連携
     </li>
   </ul>
 </div>
@@ -139,7 +138,7 @@
 
   <p class="card__text">
     個人開発では、ASP.NET Core Web APIとNext.jsを用いて、
-    スタジオ予約、請求書・入金管理、社内FAQ・業務ナレッジ検索AIなどの
+    請求・入金管理、設備点検・保守管理、施設予約、社内FAQ・業務ナレッジ検索AIなどの
     業務想定Webアプリを開発しています。
     認証・認可、API・DB設計、予約・決済、状態遷移、
     一覧・検索・集計、CSV／PDF出力、テスト、CI/CD、
@@ -153,6 +152,12 @@
     Access月次照合用のCSV／ZIPエクスポートAPIも開発しています。
   </p>
 
+  <p class="card__text">
+    設備点検Web版では、点検予定・入力・承認／差し戻しをAPI側の状態遷移で制御し、
+    Cookie認証・CSRF対策、Revisionによる楽観的排他、写真管理、監査ログを実装しています。
+    PostgreSQLを使用した統合テスト、フロントエンドテスト、Playwright E2EをCIに組み込みました。
+  </p>
+
   <ul class="card__list">
     <li>
       <strong>実務：</strong>
@@ -161,12 +166,12 @@
 
     <li>
       <strong>個人開発：</strong>
-      ASP.NET Core Web API（Invoiceは.NET 10）/ Next.js / TypeScript
+      ASP.NET Core Web API（.NET 10）/ Next.js / TypeScript
     </li>
 
     <li>
       <strong>設計：</strong>
-      API・DTO設計 / 認証・認可 / 状態遷移 / 例外処理
+      API・DTO設計 / 認証・認可 / 状態遷移 / 排他制御 / 例外処理
     </li>
 
     <li>
@@ -181,47 +186,13 @@
   </ul>
 
   <p class="card__links">
-    
-    <a href="invoice.html">
-      Invoice Detail
-    </a>
-
+    <a href="invoice.html">Invoice</a>
     <span class="sep">/</span>
-
-    <a href="https://invoice-management-system-lite.vercel.app/auth/login"
-       target="_blank"
-       rel="noopener noreferrer nofollow">
-      Invoice Demo
-    </a>
-
+    <a href="FacilityInspectionWeb/index.html">Facility Inspection Web</a>
     <span class="sep">/</span>
-
-    <a href="studiobook/">
-      Studio Book Detail
-    </a>
-
+    <a href="studiobook/">Studio Book</a>
     <span class="sep">/</span>
-
-    <a href="https://studio-book-dotnet-next.vercel.app"
-       target="_blank"
-       rel="noopener noreferrer nofollow">
-      Studio Book Demo
-    </a>
-
-    <span class="sep">/</span>
-
-    <a href="faq.html">
-      FAQ App Detail
-    </a>
-
-    <span class="sep">/</span>
-
-    <a href="https://faq-knowledge-search.vercel.app"
-       target="_blank"
-       rel="noopener noreferrer nofollow">
-      FAQ Demo
-    </a>
-
+    <a href="faq.html">FAQ Knowledge Search</a>
   </p>
 
   <p class="card__note">
@@ -250,9 +221,9 @@
     ポートフォリオでは、同一のASP.NET Core APIを利用するInvoiceの
     WPF版・Avalonia版を実装しました。Avalonia版はWPF版のViewModel・Service・Modelを
     移植し、AXAMLによるUI再構築でMVVMの再利用性を検証しています。
-    別作品としてAvalonia UI + SQLiteによる設備点検・保守管理アプリも開発。
+    設備点検アプリの初期実装ではAvalonia UI + SQLiteを使用し、
     ロール別画面遷移、業務状態管理、xUnit／Avalonia.Headlessによる
-    ViewModelテストまで対応しています。
+    ViewModelテストまで対応しました。後に複数利用者向けWebシステムとして再設計しています。
   </p>
 
   <ul class="card__list">
@@ -296,7 +267,7 @@
     <span class="sep">/</span>
 
     <a href="FacilityInspection/index.html">
-      Facility Inspection
+      Facility Inspection（デスクトップ版）
     </a>
 
     <span class="sep">/</span>
@@ -312,7 +283,7 @@
     <a href="FacilityInspection/docs/facility-inspection-demo.html"
        target="_blank"
        rel="noopener noreferrer">
-      Facility Demo
+      Facility 動画デモ
     </a>
   </p>
 
@@ -332,87 +303,44 @@
       <header class="section__head reveal">
         <h2 class="section__title">Works</h2>
       </header>
-<div class="grid works">
-
-<!-- ① Invoice -->
-<a class="work reveal reveal-delay-1" href="invoice.html" aria-label="請求・入金管理システム 詳細">
-  <img src="images/invoice-top.png" alt="請求・入金管理システム（Lite）">
-  <div class="work__meta">
-    <span class="work__tag">請求・入金管理 / Web・WPF・Avaloniaの3クライアント / Batch・Access連携</span>
-    <h3 class="work__title">ASP.NET Core（.NET 10）/ Next.js・WPF・Avalonia UI</h3>
-  </div>
-</a>
-
-
-<!-- ② Invoice Desktop Clients：WPF / Avalonia -->
-<a class="work reveal reveal-delay-2" href="invoice.html#clients" aria-label="請求・入金管理デスクトップクライアント WPF・Avalonia の設計と移植事例">
-  <img src="images/invoice-wpf-top.png" alt="Invoiceデスクトップクライアント（WPF版の画面）" loading="lazy">
-  <div class="work__meta">
-    <span class="work__tag">
-      共通ASP.NET Core API / WPFからAvaloniaへの移植 / MVVM・ViewModel再利用
-    </span>
-    <h3 class="work__title">C#（WPF / Avalonia UI / .NET 10）</h3>
-  </div>
-</a>
-
-<!-- ③ Studio Book ASP.NET Core + Next.js -->
-<a class="work reveal reveal-delay-3" href="studiobook/" aria-label="施設・時間枠予約管理 Studio Book ASP.NET Core Next.js版 詳細">
-  <img src="studiobook/images/top-preview.jpeg" alt="Studio Book スタジオ予約トップ画面">
-  <div class="work__meta">
-    <span class="work__tag">施設・時間枠予約管理 / 予約・決済・管理・AI検索</span>
-    <h3 class="work__title">Studio Book｜ASP.NET Core / Next.js</h3>
-  </div>
-</a>
-
-<!-- ④ Facility Inspection App -->
-<a class="work reveal reveal-delay-1"
-   href="FacilityInspection/index.html"
-   aria-label="Facility Inspection App 設備点検・保守記録アプリ 詳細">
-  <img src="FacilityInspection/images/admin-dashboard.png" alt="Facility Inspection App 保全管理者ダッシュボード">
-  <div class="work__meta">
-    <span class="work__tag">
-      設備点検・保守記録 / 点検予定・実施・写真・承認／差し戻し・操作履歴
-    </span>
-    <h3 class="work__title">C#（Avalonia UI / .NET 10 / SQLite）</h3>
-  </div>
-</a>
-
-<!-- ⑤ FAQ Knowledge Search -->
-<a class="work reveal reveal-delay-4"
-   href="faq.html"
-   aria-label="社内FAQ・業務ナレッジ検索AIアプリ 詳細">
-
-  <img src="images/faq-app-top.png"
-       alt="社内FAQ・業務ナレッジ検索AIアプリ">
-
-  <div class="work__meta">
-    <span class="work__tag">
-      社内FAQ・業務ナレッジ検索 / AI回答・参照元表示・管理機能
-      （Razor Pages版・Web Forms版も実装）
-    </span>
-
-    <h3 class="work__title">
-      ASP.NET Core / Next.js / OpenAI API
-    </h3>
-  </div>
-</a>
-
-
-<!-- ⑥ Microsoft Access 月次照合ツール -->
-<a class="work reveal reveal-delay-2"
-   href="https://github.com/fewioaghwrao/Invoice-Access-Operations-Tool-"
-   target="_blank"
-   rel="noopener noreferrer nofollow"
-   aria-label="Microsoft Access 月次照合ツール GitHub リポジトリ">
-  <img src="https://raw.githubusercontent.com/fewioaghwrao/Invoice-Access-Operations-Tool-/main/docs/images/11-monthly-report.png"
-       alt="Microsoft Access 月次確認レポート画面"
-       loading="lazy">
-  <div class="work__meta">
-    <span class="work__tag">Invoice関連ツール / API認証・ZIP/CSV取込・照合・月次レポート</span>
-    <h3 class="work__title">Microsoft Access / VBA / Access SQL</h3>
-  </div>
-</a>
-
+<p class="section__lead">4つの業務領域を題材にした個人開発成果物です。関連クライアントや業務支援ツールは、各作品の詳細ページにまとめています。</p>
+<div class="grid works works--portfolio">
+  <!-- 01 Invoice：複数クライアント・Batch・Access連携 -->
+  <a class="work reveal reveal-delay-1" href="invoice.html" aria-label="Invoice 請求・入金管理システム 詳細">
+    <img src="images/invoice-top.png" alt="請求・入金管理システム（Lite）の画面" loading="lazy">
+    <div class="work__meta">
+      <span class="work__tag">ASP.NET Core（.NET 10） / Next.js / WPF / Avalonia UI</span>
+      <h3 class="work__title">Invoice｜請求・入金管理</h3>
+      <p class="work__text">3クライアント共通API・外部起動Batch・Access月次照合連携</p>
+    </div>
+  </a>
+  <!-- 02 Facility Inspection Web：デスクトップ版からの再設計 -->
+  <a class="work reveal reveal-delay-2" href="FacilityInspectionWeb/index.html" aria-label="Facility Inspection Web 設備点検・保守管理 詳細">
+    <img src="FacilityInspectionWeb/images/admin-dashboard.png" alt="設備点検Web版の保全管理者ダッシュボード" loading="lazy">
+    <div class="work__meta">
+      <span class="work__tag">ASP.NET Core（.NET 10） / Next.js / PostgreSQL</span>
+      <h3 class="work__title">Facility Inspection Web｜設備点検・保守管理</h3>
+      <p class="work__text">点検・承認・写真管理・排他制御・操作履歴</p>
+    </div>
+  </a>
+  <!-- 03 Studio Book -->
+  <a class="work reveal reveal-delay-1" href="studiobook/" aria-label="Studio Book 施設・時間枠予約管理 詳細">
+    <img src="studiobook/images/top-preview.jpeg" alt="Studio Book スタジオ予約トップ画面" loading="lazy">
+    <div class="work__meta">
+      <span class="work__tag">ASP.NET Core / Next.js / Stripe</span>
+      <h3 class="work__title">Studio Book｜施設・時間枠予約管理</h3>
+      <p class="work__text">予約・決済・競合制御・ホスト運営・AI検索</p>
+    </div>
+  </a>
+  <!-- 04 FAQ Knowledge Search -->
+  <a class="work reveal reveal-delay-2" href="faq.html" aria-label="FAQ Knowledge Search 社内FAQ・業務ナレッジ検索AI 詳細">
+    <img src="images/faq-app-top.png" alt="社内FAQ・業務ナレッジ検索AIアプリの画面" loading="lazy">
+    <div class="work__meta">
+      <span class="work__tag">ASP.NET Core / Next.js / OpenAI API</span>
+      <h3 class="work__title">FAQ Knowledge Search｜社内FAQ・業務ナレッジ検索</h3>
+      <p class="work__text">AI回答・参照元表示・管理機能・Razor Pages／Web Forms別実装</p>
+    </div>
+  </a>
 </div>
     </div>
   </section>
