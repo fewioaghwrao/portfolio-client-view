@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Facility Inspection Web｜設備点検・保守管理｜ポートフォリオ</title>
+  <meta name="description" content="ASP.NET Core（.NET 10）・Next.js・PostgreSQLを用いた設備点検Webアプリ。点検・承認、写真管理、排他制御、監査ログ、テスト・CI・VPS運用を紹介します。">
+  <meta name="author" content="N.O." />
+  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
+  <meta name="googlebot" content="noindex,nofollow,noarchive,noimageindex" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="icon" href="../icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../icon/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body class="facility-web-page">
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="ポートフォリオ トップへ">
+      <img src="../images/logox.svg" alt="N.O. Portfolio" class="brand__logo-img" width="160" height="48" />
+    </a>
+    <nav class="nav" aria-label="グローバルナビゲーション">
+      <button class="nav__toggle" aria-expanded="false" aria-controls="navList">MENU</button>
+      <ul id="navList" class="nav__list">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#services">Skills</a></li>
+        <li><a href="../index.html#works">Works</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="overview" class="section section--alt">
+  <div class="container">
+    <header class="section__head reveal"><h1 class="section__title">Facility Inspection Web｜設備点検・保守管理</h1></header>
+    <div class="hero__inner hero__inner--detail">
+      <div class="hero__copy">
+        <p class="hero__lead reveal reveal-delay-1">
+          <strong>工場設備の日常点検を題材にした、ASP.NET Core（.NET 10）／Next.js／PostgreSQLによる業務Webシステム</strong>です。
+          旧Avalonia／SQLite版を、複数ユーザーによる利用を想定したWebアプリへ再設計しました。
+          点検予定の作成、担当者による点検・異常判定・写真記録、管理者の承認／差し戻し、操作履歴を一連の業務フローとして管理します。
+        </p>
+        <p class="hero__lead reveal reveal-delay-1">業務ルールはAPIとDomainに集約し、認証・認可、同時更新制御、点検票の版管理、テスト・CI、VPS運用まで個人開発で取り組んでいます。</p>
+        <div class="hero__actions reveal reveal-delay-2">
+          <a class="btn" href="https://facility-inspection-web.vercel.app/login" target="_blank" rel="noopener noreferrer nofollow">Webデモを見る</a>
+          <a class="btn btn--ghost" href="https://github.com/fewioaghwrao/facility-inspection-web" target="_blank" rel="noopener noreferrer nofollow">GitHub リポジトリ</a>
+          <a class="btn btn--ghost" href="#documents">設計・品質資料</a>
+        </div>
+        <p class="hero__note reveal reveal-delay-3">※掲載データは架空のデモデータです。デモのログイン情報・利用上の注意はリポジトリのREADMEをご確認ください。共有デモのため、データや利用可否は変動する場合があります。</p>
+      </div>
+      <figure class="hero__image reveal reveal-delay-3">
+        <img src="images/admin-dashboard.png" alt="保全管理者ダッシュボード：当日の進捗、承認待ち、未実施と異常の集約" width="1440" height="758">
+        <figcaption class="work__text">保全管理者ダッシュボード（デモ画面）</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section id="project" class="section"><div class="container"><header class="section__head reveal"><h2 class="section__title">プロジェクト概要</h2></header>
+<div class="project-summary reveal"><dl class="summary-list"><div class="summary-list__row"><dt>開発形態</dt><dd>1名（個人開発）</dd></div><div class="summary-list__row"><dt>担当範囲</dt><dd>要件整理／基本・詳細設計／DB・API設計／バックエンド・フロントエンド実装／単体・統合・E2Eテスト／CI／デプロイ・運用手順／ドキュメント</dd></div><div class="summary-list__row"><dt>想定ユーザー</dt><dd>点検担当者（PC）／保全管理者</dd></div><div class="summary-list__row"><dt>位置づけ</dt><dd>ローカルのデスクトップ版を複数利用者向けのWebシステムへ再設計した事例</dd></div><div class="summary-list__row"><dt>構成</dt><dd>Next.js 16・React 19・TypeScript／ASP.NET Core・.NET 10／PostgreSQL 16／Vercel・VPS</dd></div></dl></div>
+</div></section>
+<section id="functions" class="section section--alt"><div class="container"><header class="section__head reveal"><h2 class="section__title">主な機能</h2></header>
+<div class="grid cards facility-tech">
+<article class="card reveal"><h3 class="card__title">点検担当者</h3><ul class="card__list"><li>担当点検の予定確認・開始・再開・開始取消</li><li>正常／異常、数値・テキスト入力と基準値判定</li><li>写真添付、下書き保存、完了、差し戻し後の修正</li></ul></article>
+<article class="card reveal"><h3 class="card__title">保全管理者</h3><ul class="card__list"><li>当日の進捗・未実施・異常・承認待ちの確認</li><li>結果と履歴を確認し、承認または理由付き差し戻し</li><li>予定・設備台帳・版管理された点検票・担当者・操作履歴の管理</li></ul></article>
+</div>
+</div></section>
+<section id="screens" class="section"><div class="container"><header class="section__head reveal"><h2 class="section__title">画面キャプチャ</h2><p class="section__lead">個別リポジトリのデモ画面から、代表的な業務フローの画像を掲載しています。</p></header>
+<div class="grid works works--detail facility-screens"><figure class="work reveal"><a href="images/member-schedule.png"><img src="images/member-schedule.png" alt="今日の点検の画面" loading="lazy" width="1440" height="772"></a><figcaption class="work__meta"><span class="work__tag">点検担当者</span><h3 class="work__title">今日の点検</h3><p class="work__text">日付別に担当点検を確認し、開始・再開する導線。</p></figcaption></figure><figure class="work reveal"><a href="images/member-inspection-detail.png"><img src="images/member-inspection-detail.png" alt="点検詳細・開始の画面" loading="lazy" width="1440" height="770"></a><figcaption class="work__meta"><span class="work__tag">点検担当者</span><h3 class="work__title">点検詳細・開始</h3><p class="work__text">設備と点検予定を確認し、点検を開始する画面。</p></figcaption></figure><figure class="work reveal"><a href="images/admin-approval-detail.png"><img src="images/admin-approval-detail.png" alt="承認待ち詳細の画面" loading="lazy" width="1440" height="769"></a><figcaption class="work__meta"><span class="work__tag">保全管理者</span><h3 class="work__title">承認待ち詳細</h3><p class="work__text">点検結果を確認し、承認または理由付き差し戻しを行います。</p></figcaption></figure><figure class="work reveal"><a href="images/admin-abnormal-detail.png"><img src="images/admin-abnormal-detail.png" alt="異常詳細・写真の画面" loading="lazy" width="1440" height="767"></a><figcaption class="work__meta"><span class="work__tag">保全管理者</span><h3 class="work__title">異常詳細・写真</h3><p class="work__text">異常項目、コメント、写真を確認する画面。</p></figcaption></figure><figure class="work reveal"><a href="images/admin-schedules.png"><img src="images/admin-schedules.png" alt="予定管理の画面" loading="lazy" width="1440" height="770"></a><figcaption class="work__meta"><span class="work__tag">保全管理者</span><h3 class="work__title">予定管理</h3><p class="work__text">カレンダーから予定の追加・変更・取消を管理します。</p></figcaption></figure><figure class="work reveal"><a href="images/admin-template-detail.png"><img src="images/admin-template-detail.png" alt="点検票の編集の画面" loading="lazy" width="1440" height="770"></a><figcaption class="work__meta"><span class="work__tag">保全管理者</span><h3 class="work__title">点検票の編集</h3><p class="work__text">項目、数値基準、点検票の版管理・公開に対応します。</p></figcaption></figure><figure class="work reveal"><a href="images/admin-audit-logs.png"><img src="images/admin-audit-logs.png" alt="操作履歴の画面" loading="lazy" width="1440" height="770"></a><figcaption class="work__meta"><span class="work__tag">保全管理者</span><h3 class="work__title">操作履歴</h3><p class="work__text">期間・操作者・操作種別から業務操作を追跡します。</p></figcaption></figure></div><p class="mt-2"><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/screens.md" target="_blank" rel="noopener noreferrer nofollow">全24画面の一覧（GitHub）</a>。画像を選択すると元のPNGを表示できます。</p>
+</div></section>
+<section id="design" class="section section--alt"><div class="container"><header class="section__head reveal"><h2 class="section__title">アーキテクチャ・設計上のポイント</h2></header>
+<div class="grid cards facility-tech">
+<article class="card reveal"><h3 class="card__title">API・DB設計</h3><ul class="card__list"><li>Domain / Application / Infrastructure / Api の4層構成</li><li>状態遷移・異常判定・認可をサーバー側で制御</li><li>点検票の版管理とDB一意制約による履歴・整合性確保</li></ul></article>
+<article class="card reveal"><h3 class="card__title">認証・同時更新</h3><ul class="card__list"><li>ASP.NET Core Identity、HttpOnly Cookie、CSRF対策</li><li>サーバー側セッション管理・ロール認可</li><li>Revisionによる楽観的排他、競合時の再読込</li></ul></article>
+<article class="card reveal"><h3 class="card__title">写真・監査</h3><ul class="card__list"><li>写真はファイルと状態付きDBメタデータで管理</li><li>APIで権限を確認して配信、定期ジョブで不整合を回復</li><li>業務データと監査ログを同一トランザクションで記録</li></ul></article>
+<article class="card reveal"><h3 class="card__title">配置・運用</h3><ul class="card__list"><li>VercelのNext.jsから同一オリジンでAPIを中継</li><li>VPS（Ubuntu / Docker Compose / Nginx / TLS）でAPI・PostgreSQLを運用</li><li>DBの非公開化・SSHトンネル経由保守、Migrationの別工程化</li></ul></article>
+</div>
+</div></section>
+<section id="stack" class="section"><div class="container"><header class="section__head reveal"><h2 class="section__title">使用技術</h2></header>
+<div class="api-table-wrap reveal"><table class="api-table"><thead><tr><th scope="col">領域</th><th scope="col">使用技術</th></tr></thead><tbody><tr><td>バックエンド</td><td>C# / ASP.NET Core (.NET 10) / EF Core 10 / ASP.NET Core Identity</td></tr><tr><td>フロントエンド</td><td>Next.js 16 / React 19 / TypeScript / TanStack Query / Tailwind CSS</td></tr><tr><td>DB・運用</td><td>PostgreSQL 16 / Vercel / ConoHa VPS / Docker Compose / Nginx / Let’s Encrypt</td></tr><tr><td>品質</td><td>xUnit / Testcontainers / Vitest / Testing Library / Playwright / GitHub Actions</td></tr></tbody></table></div>
+</div></section>
+<section id="quality" class="section section--alt"><div class="container"><header class="section__head reveal"><h2 class="section__title">テスト・CI</h2></header>
+<div class="api-table-wrap reveal"><table class="api-table"><thead><tr><th scope="col">テスト種別</th><th scope="col">件数</th><th scope="col">対象</th></tr></thead><tbody><tr><td>バックエンド単体</td><td>87</td><td>状態遷移・異常判定・境界値</td></tr><tr><td>バックエンド統合</td><td>56</td><td>実PostgreSQL・認証認可・排他・写真・監査</td></tr><tr><td>フロントエンド単体・部品</td><td>141</td><td>入力・判定・画面部品</td></tr><tr><td>E2E</td><td>3</td><td>点検開始・完了・差し戻し・再承認、開始取消、ログイン</td></tr></tbody></table></div><p class="note">合計287件（添付リポジトリREADMEの記載時点）。GitHub Actionsでビルド、テスト、型検査、Migration整合、依存関係の脆弱性チェックを行う構成です。</p>
+</div></section>
+<section id="documents" class="section"><div class="container"><header class="section__head reveal"><h2 class="section__title">設計ドキュメント</h2></header>
+<ul class="link-list reveal"><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/design/FacilityInspection_%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8.md" target="_blank" rel="noopener noreferrer nofollow">要件定義書</a></li><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/design/FacilityInspection_%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88%E6%9B%B8.md" target="_blank" rel="noopener noreferrer nofollow">基本設計書</a></li><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/design/FacilityInspection_%E8%A9%B3%E7%B4%B0%E8%A8%AD%E8%A8%88%E6%9B%B8.md" target="_blank" rel="noopener noreferrer nofollow">詳細設計書</a></li><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/architecture.md" target="_blank" rel="noopener noreferrer nofollow">アーキテクチャ</a></li><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/er-diagram.md" target="_blank" rel="noopener noreferrer nofollow">ER図</a></li><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/state-diagram.md" target="_blank" rel="noopener noreferrer nofollow">状態遷移図</a></li><li><a href="https://github.com/fewioaghwrao/facility-inspection-web/blob/9edb451c5b34d41e344dd49db4b9379677e8b02a/docs/deployment/VPS-setup.md" target="_blank" rel="noopener noreferrer nofollow">VPS構築・運用手順</a></li></ul><p class="note">設計資料は展示時点のリポジトリのコミットを参照しています。最新の更新状況は<a href="https://github.com/fewioaghwrao/facility-inspection-web" target="_blank" rel="noopener noreferrer nofollow">GitHub</a>でご確認ください。</p>
+</div></section>
+<section id="desktop" class="section section--alt"><div class="container"><header class="section__head reveal"><h2 class="section__title">旧デスクトップ版からの再設計</h2></header>
+<div class="api-table-wrap reveal"><table class="api-table"><thead><tr><th scope="col">項目</th><th scope="col">旧デスクトップ版</th><th scope="col">Web版</th></tr></thead><tbody><tr><td>UI・DB</td><td>Avalonia UI / SQLite</td><td>Next.js / PostgreSQL</td></tr><tr><td>利用形態</td><td>ローカル端末</td><td>複数利用者・ブラウザ</td></tr><tr><td>認証</td><td>ローカル認証</td><td>Identity・Cookie・セッション管理</td></tr><tr><td>同時編集</td><td>基本的に想定なし</td><td>Revisionによる楽観的排他</td></tr><tr><td>写真</td><td>ローカル保存</td><td>認可付きサーバーストレージ</td></tr><tr><td>品質</td><td>xUnit単体テスト</td><td>単体・統合・E2Eテスト</td></tr></tbody></table></div><p class="mt-2">旧版はデスクトップ業務アプリの設計・MVVM・SQLite運用の事例として引き続き閲覧できます。</p>
+<div class="hero__actions"><a class="btn btn--ghost" href="../FacilityInspection/index.html">旧Avalonia版の詳細を見る</a><a class="btn btn--ghost" href="../FacilityInspection/docs/facility-inspection-demo.html" target="_blank" rel="noopener noreferrer">旧版の動画デモ</a></div>
+</div></section>
+<section id="links" class="section"><div class="container"><header class="section__head reveal"><h2 class="section__title">リンク</h2></header>
+<div class="hero__actions reveal">
+<a class="btn" href="https://facility-inspection-web.vercel.app/login" target="_blank" rel="noopener noreferrer nofollow">Webデモを見る</a>
+<a class="btn btn--ghost" href="https://github.com/fewioaghwrao/facility-inspection-web" target="_blank" rel="noopener noreferrer nofollow">GitHub リポジトリ</a>
+<a class="btn btn--ghost" href="../index.html#works">Works一覧へ戻る</a>
+</div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><small>※本ページは検索避け（noindex）設定済み。URLをご存知の方のみの想定公開です。</small><a href="#top" class="to-top" aria-label="ページ上部へ">↑</a></div></footer>
+<script>
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible')); return; }
+  const io = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); } }); }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+(function(){
+  const toggle = document.querySelector('.nav__toggle'); const nav = document.querySelector('.nav__list'); const navLinks = document.querySelectorAll('.nav__list a'); if (!toggle || !nav) return;
+  toggle.addEventListener('click', function(){ const isOpen = nav.classList.contains('is-open'); nav.classList.toggle('is-open', !isOpen); toggle.setAttribute('aria-expanded', String(!isOpen)); });
+  navLinks.forEach(link => link.addEventListener('click', function(){ nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }));
+  document.addEventListener('click', function(e){ if (!nav.contains(e.target) && !toggle.contains(e.target)) { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); } });
+})();
+</script>
+</body>
+</html>
