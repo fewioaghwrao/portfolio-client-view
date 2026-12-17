@@ -652,3 +652,91 @@ gap: 2px;
   .facility-web-page .facility-screens,
   .facility-web-page .facility-tech { grid-template-columns: 1fr; }
 }
+
+
+/* Facility Inspection: Web and desktop shared API architecture. */
+.facility-web-page .facility-architecture {
+  max-width: 780px;
+  margin: 0 auto 28px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d9e2ef;
+  border-radius: var(--radius);
+}
+.facility-web-page .facility-architecture__clients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.facility-web-page .facility-architecture__node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px 10px;
+  text-align: center;
+  border: 1px solid #d9e2ef;
+  border-radius: 9px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.facility-web-page .facility-architecture__node strong { font-size: 16px; }
+.facility-web-page .facility-architecture__node span,
+.facility-web-page .facility-architecture__node small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.facility-web-page .facility-architecture__shared {
+  max-width: 88%;
+  margin-inline: auto;
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+.facility-web-page .facility-architecture__join,
+.facility-web-page .facility-architecture__branch {
+  height: 32px;
+  position: relative;
+}
+.facility-web-page .facility-architecture__join::before,
+.facility-web-page .facility-architecture__branch::before {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  height: 16px;
+  border: 1px solid #91a6bc;
+}
+.facility-web-page .facility-architecture__join::before {
+  top: 0;
+  border-top: none;
+}
+.facility-web-page .facility-architecture__branch::before {
+  bottom: 0;
+  border-bottom: none;
+}
+.facility-web-page .facility-architecture__join span,
+.facility-web-page .facility-architecture__branch span {
+  position: absolute;
+  left: 50%;
+  height: 16px;
+  border-left: 1px solid #91a6bc;
+}
+.facility-web-page .facility-architecture__join span { bottom: 0; }
+.facility-web-page .facility-architecture__branch span { top: 0; }
+.facility-web-page .facility-architecture figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.facility-web-page #desktop .hero__actions { margin-top: 20px; }
+@media (max-width: 680px) {
+  .facility-web-page .facility-architecture { padding: 12px; }
+  .facility-web-page .facility-architecture__clients { gap: 8px; }
+  .facility-web-page .facility-architecture__node { padding: 10px 6px; }
+  .facility-web-page .facility-architecture__node strong { font-size: 14px; }
+  .facility-web-page .facility-architecture__node span,
+  .facility-web-page .facility-architecture__node small { font-size: 12px; }
+  .facility-web-page .facility-architecture__shared { max-width: 100%; }
+}
