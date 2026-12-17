@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ポートフォリオ</title>
 <meta name="description"
-      content="N.O.のポートフォリオ。C#／.NETによる業務システム開発。ASP.NET Web Forms・WPFの実務経験と、ASP.NET Core／Next.jsの請求・入金管理、設備点検、施設予約、FAQ検索AIの個人開発を紹介します。">
+      content="N.O.のポートフォリオ。C#／.NETによる業務システム開発。ASP.NET Web Forms・WPFの実務経験と、ASP.NET Core／Next.js／Avalonia UIの請求・入金管理、設備点検、施設予約、FAQ検索AIの個人開発を紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@
     設備点検・保守管理、施設予約、社内FAQ検索AIの4つの業務システムを構築しています。
     API・DB設計、認証・認可、状態遷移、排他制御、テスト・CI、Docker／VPS運用まで実践しています。
     Invoiceでは複数クライアント共通API・Batch・Access連携、
-    設備点検ではAvalonia版からWeb版への再設計や承認ワークフローを検証しました。
+    設備点検ではローカル版を複数利用者向けに再設計し、Next.jsとAvalonia UIが同じAPIを利用する構成へ拡張しました。
   </p>
 
   <ul class="hero__summary">
@@ -153,7 +153,8 @@
   </p>
 
   <p class="card__text">
-    設備点検Web版では、点検予定・入力・承認／差し戻しをAPI側の状態遷移で制御し、
+    設備点検システムでは、Web版とAvalonia版の業務ルールを共通APIに集約し、点検予定・入力・承認／差し戻しを状態遷移で制御しています。
+    また、
     Cookie認証・CSRF対策、Revisionによる楽観的排他、写真管理、監査ログを実装しています。
     PostgreSQLを使用した統合テスト、フロントエンドテスト、Playwright E2EをCIに組み込みました。
   </p>
@@ -188,7 +189,7 @@
   <p class="card__links">
     <a href="invoice.html">Invoice</a>
     <span class="sep">/</span>
-    <a href="FacilityInspectionWeb/index.html">Facility Inspection Web</a>
+    <a href="FacilityInspectionWeb/index.html">Facility Inspection</a>
     <span class="sep">/</span>
     <a href="studiobook/">Studio Book</a>
     <span class="sep">/</span>
@@ -221,9 +222,13 @@
     ポートフォリオでは、同一のASP.NET Core APIを利用するInvoiceの
     WPF版・Avalonia版を実装しました。Avalonia版はWPF版のViewModel・Service・Modelを
     移植し、AXAMLによるUI再構築でMVVMの再利用性を検証しています。
-    設備点検アプリの初期実装ではAvalonia UI + SQLiteを使用し、
-    ロール別画面遷移、業務状態管理、xUnit／Avalonia.Headlessによる
-    ViewModelテストまで対応しました。後に複数利用者向けWebシステムとして再設計しています。
+  </p>
+
+  <p class="card__text">
+    設備点検システムでは、旧Avalonia UI／SQLite版を複数利用者向けに再設計し、
+    Web版と同じASP.NET Core APIに接続するAvaloniaクライアントを追加しました。
+    Cookie認証・CSRF対応、非同期通信、MVVM、競合時の再読込、未保存入力の保護を実装し、
+    API契約・ViewModelのテストとWindows／macOS／Linux向けのCI構成を整備しています。
   </p>
 
   <ul class="card__list">
@@ -266,8 +271,14 @@
 
     <span class="sep">/</span>
 
+    <a href="FacilityInspectionWeb/index.html#desktop">
+      Facility Inspection Avalonia Client
+    </a>
+
+    <span class="sep">/</span>
+
     <a href="FacilityInspection/index.html">
-      Facility Inspection（デスクトップ版）
+      設備点検（旧SQLite版）
     </a>
 
     <span class="sep">/</span>
@@ -283,14 +294,13 @@
     <a href="FacilityInspection/docs/facility-inspection-demo.html"
        target="_blank"
        rel="noopener noreferrer">
-      Facility 動画デモ
+      設備点検（旧SQLite版）動画デモ
     </a>
   </p>
 
   <p class="card__note">
     ※ 実務で培ったWindows業務アプリ開発に加え、
-    WPFからAvalonia UIへの移植事例（共通API・MVVM再利用）と、
-    Avalonia UIによるローカル業務アプリの実装例を掲載しています。
+    WPFからAvalonia UIへの移植事例、共通APIを利用するデスクトップクライアント、旧SQLite版の実装例を掲載しています。
   </p>
 </article>
 
@@ -314,13 +324,13 @@
       <p class="work__text">3クライアント共通API・外部起動Batch・Access月次照合連携</p>
     </div>
   </a>
-  <!-- 02 Facility Inspection Web：デスクトップ版からの再設計 -->
-  <a class="work reveal reveal-delay-2" href="FacilityInspectionWeb/index.html" aria-label="Facility Inspection Web 設備点検・保守管理 詳細">
+  <!-- 02 Facility Inspection：Web・Avalonia共通API -->
+  <a class="work reveal reveal-delay-2" href="FacilityInspectionWeb/index.html" aria-label="Facility Inspection 設備点検・保守管理 Web・デスクトップ版 詳細">
     <img src="FacilityInspectionWeb/images/admin-dashboard.png" alt="設備点検Web版の保全管理者ダッシュボード" loading="lazy">
     <div class="work__meta">
-      <span class="work__tag">ASP.NET Core（.NET 10） / Next.js / PostgreSQL</span>
-      <h3 class="work__title">Facility Inspection Web｜設備点検・保守管理</h3>
-      <p class="work__text">点検・承認・写真管理・排他制御・操作履歴</p>
+      <span class="work__tag">ASP.NET Core（.NET 10） / Next.js / Avalonia UI / PostgreSQL</span>
+      <h3 class="work__title">Facility Inspection｜設備点検・保守管理</h3>
+      <p class="work__text">Web・デスクトップ共通API／点検・承認／排他制御・監査ログ</p>
     </div>
   </a>
   <!-- 03 Studio Book -->
