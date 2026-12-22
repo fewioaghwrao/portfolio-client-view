@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Studio Book｜施設・時間枠予約管理（ASP.NET Core / Next.js）｜ポートフォリオ</title>
-  <meta name="description" content="Studio BookはASP.NET Core / Next.jsによる施設・時間枠予約管理アプリです。スタジオを題材に予約、決済、ホスト運営、管理者機能、AI検索、CSV/PDF出力、テストとクラウドデプロイを実装。">
+  <meta name="description" content="Studio BookはASP.NET Core / Next.jsによる施設・時間枠予約管理アプリです。スタジオを題材に予約、決済、ホスト運営、管理者機能、AI検索、CSV/PDF出力、テスト、CI、Vercel・ConoHa VPSによる公開環境を構築。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
@@ -55,17 +55,13 @@
               ホストは営業時間・休館日・料金・予約・売上・レビューを管理でき、
               管理者はユーザー・施設・予約・設定・監査ログ・AI検索ログを横断管理できます。<br>
               バックエンドは Domain / Application / Infrastructure / Api のレイヤに分離し、
-              認証・認可、API・DB設計、テスト、CI/CD、クラウドデプロイまで個人開発で実践しています。
+              認証・認可、API・DB設計、テスト・CI、Docker ComposeによるVPS公開環境の構築まで個人開発で実践しています。
             </p>
 
             <div class="hero__actions reveal reveal-delay-2">
               <a class="btn" href="https://studio-book-dotnet-next.vercel.app"
                  target="_blank" rel="noopener noreferrer nofollow">
                 Vercel デモサイトを見る
-              </a>
-              <a class="btn btn--ghost" href="https://gray-bush-08e107700.7.azurestaticapps.net/"
-                 target="_blank" rel="noopener noreferrer nofollow">
-                Azure デモサイトを見る
               </a>
               <a class="btn btn--ghost" href="https://github.com/fewioaghwrao/studio-book-dotnet-next"
                  target="_blank" rel="noopener noreferrer nofollow">
@@ -74,8 +70,8 @@
             </div>
 
             <p class="hero__note reveal reveal-delay-3">
-              ※フロントエンドは Vercel および Azure Static Web Apps、バックエンド API は Heroku 上で動作する構成です。<br>
-              ※デモ環境の状態により、初回アクセス時に起動待ちやAPI応答待ちが発生する場合があります。<br>
+              ※フロントエンドは Vercel、バックエンド API（.NET 10）と MySQL 8.4 は ConoHa VPS 上の Docker Compose で稼働しています。<br>
+              ※Nginx を介して独自ドメイン・HTTPS で API を公開しています。<br>
               ※掲載しているスタジオ・ユーザー・予約データは、すべて架空の検証用データです。
             </p>
 
@@ -105,7 +101,7 @@
               <dd>
                 施設・時間枠予約管理をスタジオ予約で具体化したフルスタックWebアプリです。
                 利用者・施設・日時・料金・予約状態の業務モデルと、
-                API分離、管理機能、テスト、CI/CD、クラウドデプロイ、要件定義・基本設計・詳細設計までを整備しています。
+                API分離、管理機能、テスト・CI、VPSへの移行・公開環境構築、要件定義・基本設計・詳細設計までを整備しています。
               </dd>
             </div>
 
@@ -123,7 +119,7 @@
               <dt>担当範囲</dt>
               <dd>
                 要件整理／画面設計／DB設計／API設計／バックエンド実装／フロントエンド実装／
-               認証・認可／決済連携／テスト／CI/CD／クラウドデプロイ／要件定義書・基本設計書・詳細設計書・README・構成図作成
+               認証・認可／決済連携／テスト・CI／Linux・Docker Compose・NginxによるVPS移行・公開環境構築／要件定義書・基本設計書・詳細設計書・README・構成図作成
               </dd>
             </div>
 
@@ -141,10 +137,10 @@
                   https://studio-book-dotnet-next.vercel.app
                 </a>
                 <br>
-                Azure デモサイト：
-                <a href="https://gray-bush-08e107700.7.azurestaticapps.net/"
+                API 稼働確認（ヘルスチェック）：
+                <a href="https://studio-book-api.oybusin.com/health"
                    target="_blank" rel="noopener noreferrer nofollow">
-                  https://gray-bush-08e107700.7.azurestaticapps.net/
+                  https://studio-book-api.oybusin.com/health
                 </a>
                 <br>
                 GitHub：
@@ -194,12 +190,12 @@
           <article class="card reveal reveal-delay-2">
             <h3 class="card__title">インフラ・その他</h3>
             <ul class="card__list">
-              <li>MySQL（Heroku / JawsDB想定）</li>
-              <li>Heroku（バックエンドAPI）</li>
-              <li>Vercel / Azure Static Web Apps（フロントエンド）</li>
-              <li>GitHub Actions（CI/CD）</li>
-              <li>Docker Compose（ローカルMySQL環境）</li>
-              <li>Git / GitHub（ソースコード管理）</li>
+              <li>Vercel（Next.js フロントエンド）</li>
+              <li>ConoHa VPS / Ubuntu 24.04 LTS（バックエンドAPI・DB）</li>
+              <li>Docker / Docker Compose（API・MySQL 8.4、永続ボリューム）</li>
+              <li>Nginx / 独自ドメイン / HTTPS（Let's Encrypt・Certbot）</li>
+              <li>GitHub Actions（ビルド・テストCI）</li>
+              <li>Git / GitHub（ソースコード・設計資料管理）</li>
             </ul>
           </article>
         </div>
@@ -383,20 +379,25 @@
             <ul class="list">
               <li>Frontend：Next.js / TypeScript</li>
               <li>Backend：ASP.NET Core Web API</li>
-              <li>Database：MySQL</li>
+              <li>Database：MySQL 8.4（専用コンテナ・永続ボリューム）</li>
               <li>Auth：JWT / Role-based Authorization</li>
-              <li>Payment：Stripe Checkout / Webhook</li>
-              <li>Deploy：Vercel / Azure Static Web Apps + Heroku</li>
+              <li>Payment：Stripe Checkout / Webhook（テストモード）</li>
+              <li>Deploy：Vercel + ConoHa VPS（Ubuntu / Docker Compose）</li>
             </ul>
 
-            <pre class="code-block"><code>Next.js Frontend
-  → Api (Controller / JWT)
-    → Application (Use Cases / DTO)
-      → Domain (Entities)
-    → Infrastructure (EF Core / External APIs)
-      → MySQL
-
-Stripe Webhook → Reservation / Charge Items</code></pre>
+            <h3 class="h3 mt-3">公開環境の構成</h3>
+            <pre class="code-block" style="white-space: pre-wrap; overflow-wrap: anywhere;"><code>Browser
+├─ HTTPS → Vercel / Next.js
+└─ HTTPS → ConoHa VPS
+    Nginx（TLS終端）
+      ↓ Docker共有ネットワーク
+    ASP.NET Core 10 API
+      ↓ Docker専用ネットワーク
+    MySQL 8.4（永続ボリューム）</code></pre>
+            <p class="mt-2">
+              既存の共有Nginxで独自ドメインのHTTPS通信を受け、APIコンテナへ転送します。
+              DBは外部に直接公開せず、管理用接続はSSHトンネル経由としています。
+            </p>
           </div>
 
           <div class="reveal reveal-delay-1">
@@ -416,7 +417,7 @@ Stripe Webhook → Reservation / Charge Items</code></pre>
 
             <p class="mt-2">
               README、ER図、画面構成図、認証フロー、予約・決済フローなどを
-              GitHub上のドキュメントとして整備しています。
+              GitHub上のドキュメントとして整備しています。移行に伴う構成図はMarkdown内のMermaid記法に更新しています。
             </p>
           </div>
         </div>
@@ -441,21 +442,25 @@ Stripe Webhook → Reservation / Charge Items</code></pre>
               <li>売上・予約・レビューをホスト/管理者ごとに分けて表示</li>
               <li>CSV/PDF出力により、業務帳票・集計用途を想定</li>
               <li>AI検索ログを保存し、管理者が利用状況を確認できる構成</li>
+              <li>ログ保持期間・期限切れトークンの整理用バッチ（CLI実行対応）</li>
             </ul>
           </div>
 
           <div class="reveal reveal-delay-1">
-            <h3 class="h3">テスト・CI/CD</h3>
+            <h3 class="h3">テスト・CI・デプロイ</h3>
             <ul class="list">
               <li>xUnit / EF Core InMemory によるバックエンドテスト</li>
               <li>Jest / React Testing Library によるフロントエンドテスト</li>
               <li>GitHub Actions による build / test の自動実行</li>
-              <li>Vercel / Azure Static Web Apps へのフロントエンドデプロイ</li>
-              <li>Heroku への ASP.NET Core API デプロイ</li>
-              <li>環境変数によるJWT、Stripe、CORS、DB接続情報の切り替え</li>
+              <li>VercelのGitHub連携によるフロントエンドデプロイ</li>
+              <li>HerokuからConoHa VPSへのAPI移行、Docker Composeによるビルド・再作成</li>
+              <li>MySQL 8.4の新規構築、EF Core Migration、デモデータ投入と永続化</li>
+              <li>DNS設定・Nginxリバースプロキシ・Let's EncryptによるHTTPS公開</li>
+              <li>Forwarded Headersと信頼プロキシ設定によるアクセス元IPの取得、AI検索レート制限</li>
+              <li>環境変数によるJWT、Stripe、CORS、DB接続情報の管理とVercelのAPI接続先切替</li>
             </ul>
             <p class="mt-2">
-              テスト・CI/CD・デプロイ構成は、READMEおよび docs 配下の構成図に整理しています。
+              テストCIとVPSへの手動デプロイを分離し、ヘルスチェックと主要機能の動作確認を行っています。構築・運用手順は README と deploy/vps 配下の資料に整理しています。
             </p>
           </div>
         </div>
@@ -511,10 +516,10 @@ Stripe Webhook → Reservation / Charge Items</code></pre>
         </p>
 
         <p class="mt-1">
-          Azure デモサイト：<br>
-          <a href="https://gray-bush-08e107700.7.azurestaticapps.net/"
+          API 稼働確認（ヘルスチェック）：<br>
+          <a href="https://studio-book-api.oybusin.com/health"
              target="_blank" rel="noopener noreferrer nofollow">
-            https://gray-bush-08e107700.7.azurestaticapps.net/
+            https://studio-book-api.oybusin.com/health
           </a>
         </p>
 

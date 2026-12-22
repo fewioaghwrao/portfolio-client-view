@@ -55,7 +55,7 @@
               営業時間、休館日、料金ルール、レビュー管理など、
               業務Webアプリに必要な基本機能を実装しました。<br>
               現在は、同テーマを <strong>ASP.NET Core + Next.js 版</strong>へ発展させ、
-              API分離、管理画面、テスト、CI/CD、クラウドデプロイ、README整備を強化しています。
+              API分離、管理画面、テスト・CI、Vercel・ConoHa VPSによる公開環境構築、README整備へ発展させています。
             </p>
 
             <div class="hero__actions reveal reveal-delay-2">
@@ -68,7 +68,7 @@
             </div>
 
             <p class="hero__note reveal reveal-delay-3">
-              ※ Java版は初期学習・比較実装版です。公開Demoは停止予定のため、ソースコードを中心に掲載しています。<br>
+              ※ Java版は初期学習・比較実装版です。公開デモへのリンクは掲載せず、ソースコードを中心に紹介しています。<br>
               ※ 現在の主力成果物は、ASP.NET Core / Next.js 版の Studio Book および Invoice です。
             </p>
 
@@ -174,7 +174,7 @@
             <h3 class="card__title">インフラ・その他</h3>
             <ul class="card__list">
               <li>MySQL / MariaDB</li>
-              <li>Heroku（検証用デプロイ）</li>
+              <li>Heroku（過去の検証用デプロイ環境）</li>
               <li>Mailgun（本番想定）／開発環境ではログ出力で検証</li>
               <li>JUnit5 / Mockito / MockMvc（Web層テスト）</li>
               <li>Git / GitHub（ソースコード管理）</li>
@@ -252,7 +252,7 @@
 
         <p class="note reveal">
           ※本ページの「主な機能」は Java / Spring Boot 版で実装した内容です。<br>
-          ※現在は同テーマを ASP.NET Core + Next.js 版へ発展させ、管理機能・テスト・CI/CD・ドキュメントを強化しています。
+          ※現在は同テーマを ASP.NET Core + Next.js 版へ発展させ、管理機能・テスト・CI・VPS公開環境・ドキュメントを強化しています。
         </p>
 
         <div class="grid cards">
@@ -413,7 +413,7 @@ HostStatsController → HostStatsService → ReservationRepository / ReviewRepos
           <ul class="list">
             <li>Java版で整理した予約・決済・ロール管理の業務構成をもとに、ASP.NET Core API + Next.js 構成へ再設計</li>
             <li>API分離、JWT認証、管理者・ホスト向け機能、売上管理、CSV/PDF出力を強化</li>
-            <li>GitHub Actions によるテスト・CI、Heroku / Azure Static Web Apps へのデプロイ構成を整備</li>
+            <li>GitHub Actions によるテスト・CI、Vercel と ConoHa VPS（Docker Compose / Nginx / MySQL）による分離デプロイ構成を整備</li>
             <li>README、ER図、画面構成図、認証フロー、予約・決済フローなどのドキュメントを拡充</li>
           </ul>
         </div>
