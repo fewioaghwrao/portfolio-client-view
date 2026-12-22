@@ -7,6 +7,6 @@
 
 - Invoice：請求・入金管理（WPF／Avaloniaクライアント・Batch・Access連携を含む）
 - Facility Inspection：設備点検・保守管理（Next.js／Avalonia UIの共通API構成、旧SQLite版への導線を含む）
-- Studio Book：施設・時間枠予約管理
+- Studio Book：施設・時間枠予約管理（ASP.NET Core / Next.js、Stripe、Vercel／ConoHa VPS・Docker Compose・MySQL）
 - FAQ Knowledge Search：社内FAQ・業務ナレッジ検索AI
 
